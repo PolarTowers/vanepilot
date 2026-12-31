@@ -1,0 +1,10 @@
+# Build output: run build.ps1 to recreate
+build/
+PC Monitor.exe
+PC Monitor.exe.config
+VanePilot.exe
+VanePilot.exe.config
+
+# Written by the app on this PC
+report*.txt
+*settings*.json

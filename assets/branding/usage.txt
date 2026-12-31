@@ -1,0 +1,7 @@
+VanePilot | Refined C
+Proposed accent #47C5E6 (71, 197, 230). Background #14171C, panels #1E2229, text #ECEFF4.
+Keep status colours #68C48C, #ECB454 and #F06C64.
+logo.svg is the master. tray.svg uses wider gaps for 16-24 px.
+The transparent PNG is 1024 px. The wordmark uses live Segoe UI Bold text on a transparent background for dark surfaces.
+Use app.ico for the executable, tray.ico for the notification area and favicon.ico for the web.
+banner.png is for the README. social-preview.png is for GitHub repository settings.
