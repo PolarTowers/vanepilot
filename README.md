@@ -29,12 +29,14 @@
 
 ## Quick start
 
-1. Open `VanePilot.exe` and accept the Windows prompt. It says "Unknown publisher" because the app isn't code-signed.
-2. Your graphics card, drives and supported Lian Li hub show up straight away.
-3. For CPU and RAM temperatures and motherboard fans, [turn on the extra sensors](docs/sensors.md).
-4. Pick a mode for a fan. [Fan control](docs/fan-control.md) explains each one.
+1. Download the ZIP from the [latest release](https://github.com/PolarTowers/vanepilot/releases/latest).
+2. Right-click it, choose **Extract All** and pick a folder you will keep. VanePilot runs from there, with no installer.
+3. Open `VanePilot.exe`. [Windows warns about it](docs/faq.md#why-does-windows-warn-me) because the app isn't code-signed.
+4. Your graphics card, drives and supported Lian Li hub show up straight away.
+5. For CPU and RAM temperatures and motherboard fans, [turn on the extra sensors](docs/sensors.md).
+6. Pick a mode for a fan. [Fan control](docs/fan-control.md) explains each one.
 
-There is no ready-made download yet, so [build it from source](#build-from-source) first.
+To get a newer version later, see [Update VanePilot](docs/settings.md#update-vanepilot).
 
 ## Find what you need
 
@@ -73,6 +75,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 This makes `VanePilot.exe`. Keep `VanePilot.exe.config` and the `lib` folder beside it.
 
 - **Run the tests:** add `-Test` to the command above.
+- **Make the download ZIP:** add `-Zip`. It ends up in the `build` folder.
 - **Look around safely:** `.\VanePilot.exe --demo` shows made-up numbers and touches no hardware.
 
 ## Credits and license

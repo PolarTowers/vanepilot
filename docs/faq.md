@@ -3,7 +3,8 @@
 [Back to the main page](../README.md)
 
 **Starting**
-- [Why does Windows say "Unknown publisher"?](#why-does-windows-say-unknown-publisher)
+- [Why does Windows warn me?](#why-does-windows-warn-me)
+- [Why does it say the "lib" folder is missing?](#why-does-it-say-the-lib-folder-is-missing)
 - [Where did the window go?](#where-did-the-window-go)
 
 **Readings**
@@ -23,9 +24,16 @@
 
 ## Starting
 
-### Why does Windows say "Unknown publisher"?
+### Why does Windows warn me?
 
-VanePilot isn't code-signed. It asks for administrator permission because reading drive temperatures requires it.
+VanePilot isn't code-signed, so Windows can't tell who made it. You may see two messages:
+
+- **"Windows protected your PC":** click **More info**, then **Run anyway**. Only do this if you downloaded VanePilot from its [own release page](https://github.com/PolarTowers/vanepilot/releases/latest).
+- **"Unknown publisher":** this asks for administrator permission, which VanePilot needs to read drive temperatures.
+
+### Why does it say the "lib" folder is missing?
+
+It was probably opened from inside the ZIP. Right-click the ZIP, choose **Extract All**, and open `VanePilot.exe` in the new folder.
 
 ### Where did the window go?
 

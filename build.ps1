@@ -1,7 +1,8 @@
 # Builds "VanePilot.exe" with the C# compiler that ships inside Windows (.NET Framework 4.x).
 #   powershell -ExecutionPolicy Bypass -File build.ps1          build the app
 #   powershell -ExecutionPolicy Bypass -File build.ps1 -Test    build and run the logic tests only
-param([switch]$Test)
+#   powershell -ExecutionPolicy Bypass -File build.ps1 -Zip     build the app and pack it for download, in build\
+param([switch]$Test, [switch]$Zip)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $fx = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
@@ -35,3 +36,21 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 if ($Test) { & $exe; exit $LASTEXITCODE }
 Copy-Item "$root\source\app.config" "$root\VanePilot.exe.config" -Force
 Write-Host "Built $exe"
+
+if ($Zip) {
+    # Only named files go in, so settings and reports from this PC can't end up in a download.
+    $version = [Reflection.AssemblyName]::GetAssemblyName($exe).Version.ToString(3)
+    $stage = Join-Path $work 'VanePilot'
+    if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+    New-Item -ItemType Directory -Force "$stage\docs\images", "$stage\lib\licenses", "$stage\assets\branding" | Out-Null
+    Copy-Item $exe, "$exe.config", "$root\README.txt", "$root\README.md", "$root\PRESETS.md", "$root\LICENSE" $stage
+    Copy-Item "$root\docs\*.md" "$stage\docs"
+    Copy-Item "$root\docs\images\*.png" "$stage\docs\images"
+    Copy-Item "$root\lib\*.dll", "$root\lib\README.md" "$stage\lib"
+    Copy-Item "$root\lib\licenses\*.txt" "$stage\lib\licenses"
+    Copy-Item "$root\assets\branding\banner.png" "$stage\assets\branding"
+    $pack = Join-Path $work "VanePilot-$version.zip"
+    Compress-Archive -Path $stage -DestinationPath $pack -Force
+    Write-Host "Packed $pack"
+    Write-Host "SHA-256 $((Get-FileHash $pack -Algorithm SHA256).Hash.ToLower())"
+}

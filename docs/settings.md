@@ -7,6 +7,7 @@
 - [If the settings get damaged](#if-the-settings-get-damaged)
 - [Start over](#start-over)
 - [Window size and place](#window-size-and-place)
+- [Update VanePilot](#update-vanepilot)
 - [Moving from PC Monitor](#moving-from-pc-monitor)
 - [Uninstall](#uninstall)
 
@@ -64,6 +65,14 @@ VanePilot opens where you left it. These choices are in **Options > Window**:
 - **Remember size per monitor** gives each monitor its own size once you resize the window there. It works for up to 3 monitors at 100% scaling.
 - **Minimize to the hidden icons tray** hides the window by the clock instead of in the taskbar.
 - **Reset window size** goes back to the standard size.
+
+## Update VanePilot
+
+1. Close VanePilot. If it's hidden by the clock, right-click its icon and choose **Exit**.
+2. Download the new ZIP from the [latest release](https://github.com/PolarTowers/vanepilot/releases/latest).
+3. Open the ZIP and copy everything inside its `VanePilot` folder into the folder you use now. Replace the old files.
+
+Your settings stay, because the ZIP doesn't contain any.
 
 ## Moving from PC Monitor
 

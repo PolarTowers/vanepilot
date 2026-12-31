@@ -11,7 +11,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyProduct("VanePilot")]
 [assembly: AssemblyTitle("VanePilot")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 namespace PcMonitor
 {
@@ -51,6 +51,11 @@ namespace PcMonitor
                 string f = Path.Combine(dir, "lib", new AssemblyName(e.Name).Name + ".dll");
                 return File.Exists(f) ? Assembly.LoadFrom(f) : null;
             };
+            if (!Directory.Exists(Path.Combine(dir, "lib")))
+            {
+                MessageBox.Show("VanePilot can't find its \"lib\" folder.\n\nIf you opened it from inside the ZIP, extract the whole ZIP to a folder first, then open VanePilot.exe there.", "VanePilot");
+                return;
+            }
             bool demo = args.Contains("--demo");
             using (var one = new SingleInstance(demo ? "PcMonitorDemo" : "Global\\PcMonitorApp"))
             {

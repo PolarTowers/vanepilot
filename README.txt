@@ -10,6 +10,8 @@ any text editor. In the app, Options, Help shows them online, with pictures.
   docs\faq.md           common questions
 
 START
+Extract the whole ZIP to a folder you will keep. To update later, close VanePilot
+and copy the new files over the old ones. Your settings stay.
 Open VanePilot.exe and accept the Windows prompt. It says "Unknown publisher"
 because the app isn't code-signed. It needs administrator permission to read
 drive temperatures.
